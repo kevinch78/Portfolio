@@ -25,7 +25,7 @@ const Contact = () => {
                     </a>
 
                     <a
-                        href={`tel:${portfolioData.personal.phone}`}
+                        href="https://wa.me/573235087561"
                         className="bg-slate-800/50 backdrop-blur-sm p-6 rounded-xl border border-cyan-500/20 hover:border-cyan-500/40 transition-all duration-300 hover:transform hover:scale-105"
                     >
                         <Phone className="w-8 h-8 text-cyan-400 mx-auto mb-3" />

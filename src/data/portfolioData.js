@@ -10,8 +10,8 @@ export const portfolioData = {
         email: "chachinoykevin@gmail.com",
         phone: "+57 323 508 7561",
         location: "Pasto, Nariño, Colombia",
-        github: "https://github.com/kevinchachinoy",
-        linkedin: "https://linkedin.com/in/kevinchachinoy",
+        github: "https://github.com/kevinch78",
+        linkedin: "www.linkedin.com/in/kevin-chachinoy",
         cvDriveLink: "https://drive.google.com/your-cv-link",
         bio: "Soy un futuro ingeniero que combina mi amor por el levantamiento de pesas y la música para crear un estilo de vida equilibrado y emocionante. La programación me apasiona, pero lo que realmente me motiva es superarme cada día, ya sea escribiendo código o levantando pesas."
     },

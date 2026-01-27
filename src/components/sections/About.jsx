@@ -14,7 +14,8 @@ const About = () => {
     ];
 
     return (
-        <section id="about" className="py-20 px-4 bg-slate-900 overflow-hidden">
+        <section id="about" className="pt-32 pb-20 md:py-20 px-4 bg-slate-900 overflow-hidden"
+        >
             <div className="max-w-6xl mx-auto">
                 <motion.h2
                     ref={ref}
@@ -26,18 +27,28 @@ const About = () => {
                     Sobre <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-400">Mí</span>
                 </motion.h2>
 
-                <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {/* Image Section */}
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         animate={inView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="relative"
+                        className="hidden md:block relative"
                     >
                         <motion.div
                             whileHover={{ scale: 1.05 }}
                             transition={{ duration: 0.3 }}
-                            className="relative aspect-square rounded-2xl overflow-hidden border-4 border-cyan-500/30 shadow-2xl shadow-cyan-500/20"
+                            className="
+                            relative 
+                            aspect-square 
+                            w-full 
+                            max-w-[260px] sm:max-w-[320px] md:max-w-md 
+                            mx-auto 
+                            rounded-2xl 
+                            overflow-hidden 
+                            border-4 border-cyan-500/30 
+                            shadow-2xl shadow-cyan-500/20
+                            "
                         >
                             <img
                                 src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=500&h=500&fit=crop"
@@ -54,14 +65,26 @@ const About = () => {
                                 rotate: [0, 360],
                             }}
                             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                            className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl -z-10 blur-xl opacity-50"
+                            className="
+                            hidden md:block
+                            absolute -bottom-6 -right-6 
+                            w-32 h-32 
+                            bg-gradient-to-br from-cyan-500 to-blue-600 
+                            rounded-2xl -z-10 blur-xl opacity-50
+                        "
                         />
                         <motion.div
                             animate={{
                                 scale: [1, 1.2, 1],
                             }}
                             transition={{ duration: 3, repeat: Infinity }}
-                            className="absolute -top-6 -left-6 w-24 h-24 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full -z-10 blur-xl opacity-50"
+                            className="
+                            hidden md:block
+                            absolute -top-6 -left-6 
+                            w-24 h-24 
+                            bg-gradient-to-br from-purple-500 to-pink-600 
+                            rounded-full -z-10 blur-xl opacity-50
+                        "
                         />
                     </motion.div>
 
