@@ -27,7 +27,7 @@ const Navigation = () => {
             }`}>
             <div className="max-w-7xl mx-auto px-4 py-4">
                 <div className="flex justify-between items-center">
-                    <a href="#home" className="text-2xl font-bold text-white">
+                    <a href="#home" className="text-2xl font-bold text-white hidden md:block">
                         <span className="text-cyan-400">&lt;</span>
                         Kevin
                         <span className="text-cyan-400">/&gt;</span>

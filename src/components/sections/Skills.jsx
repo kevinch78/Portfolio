@@ -106,64 +106,136 @@ const Skills = () => {
                     Tecnologías y herramientas con las que trabajo día a día
                 </motion.p>
 
-                <motion.div
-                    variants={container}
-                    initial="hidden"
-                    animate={inView ? "show" : "hidden"}
-                    className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-                >
-                    {skillCategories.map((category, idx) => (
-                        <motion.div
-                            key={idx}
-                            variants={item}
-                            whileHover={{ scale: 1.05, y: -5 }}
-                            className={`bg-slate-800/50 backdrop-blur-sm p-6 rounded-xl border ${category.borderColor} transition-all duration-300 group`}
-                        >
-                            {/* Header con gradiente */}
-                            <div className="flex items-center gap-3 mb-4">
-                                <motion.div
-                                    whileHover={{ rotate: 360 }}
-                                    transition={{ duration: 0.6 }}
-                                    className={`w-10 h-10 rounded-lg bg-gradient-to-br ${category.gradient} flex items-center justify-center`}
-                                >
-                                    <Code2 className="w-5 h-5 text-white" />
-                                </motion.div>
-                                <h3 className="text-xl font-bold text-white">
-                                    {category.title}
-                                </h3>
-                            </div>
-
-                            {/* Skills con iconos */}
-                            <div className="flex flex-wrap gap-3">
-                                {category.skills.map((skill, skillIdx) => {
-                                    const Icon = iconMap[skill];
-                                    return (
-                                        <motion.div
-                                            key={skillIdx}
-                                            whileHover={{ scale: 1.1, y: -2 }}
-                                            className="group/skill relative"
-                                        >
-                                            <div className="px-3 py-2 bg-slate-700/50 text-gray-300 rounded-lg text-sm border border-slate-600 hover:border-cyan-500/50 transition-all flex items-center gap-2 cursor-default">
-                                                {Icon && <Icon className="w-4 h-4" />}
-                                                <span>{skill}</span>
-                                            </div>
-
-                                            {/* Tooltip */}
-                                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-slate-900 text-cyan-400 text-xs rounded opacity-0 group-hover/skill:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                                                {skill}
-                                            </div>
-                                        </motion.div>
-                                    );
-                                })}
-                            </div>
-
-                            {/* Glow effect on hover */}
+                {/* Skills Grid/Carousel */}
+                <div className="relative">
+                    {/* Mobile: Horizontal Scroll */}
+                    <motion.div
+                        variants={container}
+                        initial="hidden"
+                        animate={inView ? "show" : "hidden"}
+                        className="md:hidden flex gap-6 overflow-x-auto pb-4 px-4 -mx-4 snap-x snap-mandatory scrollbar-hide"
+                        style={{
+                            scrollbarWidth: 'none',
+                            msOverflowStyle: 'none',
+                        }}
+                    >
+                        {skillCategories.map((category, idx) => (
                             <motion.div
-                                className={`absolute inset-0 rounded-xl bg-gradient-to-br ${category.gradient} opacity-0 group-hover:opacity-10 transition-opacity -z-10 blur-xl`}
+                                key={idx}
+                                variants={item}
+                                className={`flex-shrink-0 w-[85vw] max-w-[340px] bg-slate-800/50 backdrop-blur-sm p-6 rounded-xl border ${category.borderColor} transition-all duration-300 group snap-center`}
+                            >
+                                {/* Header con gradiente */}
+                                <div className="flex items-center gap-3 mb-4">
+                                    <motion.div
+                                        whileHover={{ rotate: 360 }}
+                                        transition={{ duration: 0.6 }}
+                                        className={`w-10 h-10 rounded-lg bg-gradient-to-br ${category.gradient} flex items-center justify-center`}
+                                    >
+                                        <Code2 className="w-5 h-5 text-white" />
+                                    </motion.div>
+                                    <h3 className="text-xl font-bold text-white">
+                                        {category.title}
+                                    </h3>
+                                </div>
+
+                                {/* Skills con iconos */}
+                                <div className="flex flex-wrap gap-3">
+                                    {category.skills.map((skill, skillIdx) => {
+                                        const Icon = iconMap[skill];
+                                        return (
+                                            <motion.div
+                                                key={skillIdx}
+                                                whileHover={{ scale: 1.1, y: -2 }}
+                                                className="group/skill relative"
+                                            >
+                                                <div className="px-3 py-2 bg-slate-700/50 text-gray-300 rounded-lg text-sm border border-slate-600 hover:border-cyan-500/50 transition-all flex items-center gap-2 cursor-default">
+                                                    {Icon && <Icon className="w-4 h-4" />}
+                                                    <span>{skill}</span>
+                                                </div>
+                                            </motion.div>
+                                        );
+                                    })}
+                                </div>
+
+                                {/* Glow effect on hover */}
+                                <motion.div
+                                    className={`absolute inset-0 rounded-xl bg-gradient-to-br ${category.gradient} opacity-0 group-hover:opacity-10 transition-opacity -z-10 blur-xl`}
+                                />
+                            </motion.div>
+                        ))}
+                    </motion.div>
+
+                    {/* Desktop: Grid */}
+                    <motion.div
+                        variants={container}
+                        initial="hidden"
+                        animate={inView ? "show" : "hidden"}
+                        className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    >
+                        {skillCategories.map((category, idx) => (
+                            <motion.div
+                                key={idx}
+                                variants={item}
+                                whileHover={{ scale: 1.05, y: -5 }}
+                                className={`bg-slate-800/50 backdrop-blur-sm p-6 rounded-xl border ${category.borderColor} transition-all duration-300 group`}
+                            >
+                                {/* Header con gradiente */}
+                                <div className="flex items-center gap-3 mb-4">
+                                    <motion.div
+                                        whileHover={{ rotate: 360 }}
+                                        transition={{ duration: 0.6 }}
+                                        className={`w-10 h-10 rounded-lg bg-gradient-to-br ${category.gradient} flex items-center justify-center`}
+                                    >
+                                        <Code2 className="w-5 h-5 text-white" />
+                                    </motion.div>
+                                    <h3 className="text-xl font-bold text-white">
+                                        {category.title}
+                                    </h3>
+                                </div>
+
+                                {/* Skills con iconos */}
+                                <div className="flex flex-wrap gap-3">
+                                    {category.skills.map((skill, skillIdx) => {
+                                        const Icon = iconMap[skill];
+                                        return (
+                                            <motion.div
+                                                key={skillIdx}
+                                                whileHover={{ scale: 1.1, y: -2 }}
+                                                className="group/skill relative"
+                                            >
+                                                <div className="px-3 py-2 bg-slate-700/50 text-gray-300 rounded-lg text-sm border border-slate-600 hover:border-cyan-500/50 transition-all flex items-center gap-2 cursor-default">
+                                                    {Icon && <Icon className="w-4 h-4" />}
+                                                    <span>{skill}</span>
+                                                </div>
+
+                                                {/* Tooltip */}
+                                                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-slate-900 text-cyan-400 text-xs rounded opacity-0 group-hover/skill:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                                    {skill}
+                                                </div>
+                                            </motion.div>
+                                        );
+                                    })}
+                                </div>
+
+                                {/* Glow effect on hover */}
+                                <motion.div
+                                    className={`absolute inset-0 rounded-xl bg-gradient-to-br ${category.gradient} opacity-0 group-hover:opacity-10 transition-opacity -z-10 blur-xl`}
+                                />
+                            </motion.div>
+                        ))}
+                    </motion.div>
+
+                    {/* Scroll indicator for mobile */}
+                    <div className="md:hidden flex justify-center gap-2 mt-6">
+                        {skillCategories.map((_, idx) => (
+                            <div
+                                key={idx}
+                                className="w-2 h-2 rounded-full bg-slate-600"
                             />
-                        </motion.div>
-                    ))}
-                </motion.div>
+                        ))}
+                    </div>
+                </div>
 
                 {/* Stats adicionales */}
                 <motion.div

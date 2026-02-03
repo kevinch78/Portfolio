@@ -30,9 +30,10 @@ export const portfolioData = {
             title: "Vitrina Virtual",
             description: "Plataforma E-commerce con IA Multi-Modelo. API REST completa con autenticación JWT, integración de Gemini Vision para análisis automático de productos y motor de recomendaciones inteligente.",
             stack: ["Java", "Spring Boot", "MySQL", "React", "Gemini AI", "JWT"],
-            github: "https://github.com/kevinchachinoy/vitrina-virtual",
+            github: "https://github.com/kevinch78/Front-Cloutfit.git",
+            githubBack: "https://github.com/kevinch78/BackendVitrinaVirtual.git",
             demo: "",
-            image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=500&fit=crop",
+            image: "/src/assets/img/cloutfit.jpeg",
             featured: true
         },
         {
@@ -42,7 +43,7 @@ export const portfolioData = {
             stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "GetX"],
             github: "https://github.com/kevinchachinoy/ghostfood",
             demo: "",
-            image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&h=500&fit=crop",
+            image: "/src/assets/img/Lghost.jpeg",
             featured: true
         },
         {
@@ -52,7 +53,7 @@ export const portfolioData = {
             stack: ["Node.js", "Socket.io", "MongoDB", "React", "Three.js", "Docker"],
             github: "https://github.com/kevinchachinoy/multiplayer-3d",
             demo: "",
-            image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&h=500&fit=crop",
+            image: "/src/assets/img/juego.jpeg",
             featured: true
         },
         {

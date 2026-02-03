@@ -14,7 +14,7 @@ const About = () => {
     ];
 
     return (
-        <section id="about" className="pt-32 pb-20 md:py-20 px-4 bg-slate-900 overflow-hidden"
+        <section id="about" className="pt-24 pb-20 md:py-20 px-4 bg-slate-900 overflow-hidden"
         >
             <div className="max-w-6xl mx-auto">
                 <motion.h2
@@ -42,7 +42,7 @@ const About = () => {
                             relative 
                             aspect-square 
                             w-full 
-                            max-w-[260px] sm:max-w-[320px] md:max-w-md 
+                            max-w-[200px] sm:max-w-[240px] md:max-w-md 
                             mx-auto 
                             rounded-2xl 
                             overflow-hidden 
